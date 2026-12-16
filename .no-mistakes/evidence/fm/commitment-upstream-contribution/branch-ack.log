@@ -1,0 +1,17 @@
+actionable: commitment review due: task=urgent priority=0 - inspect current native activity and task evidence before continuing authorized work
+--- queue after scan ---
+1797397002	1	check	unrelated-key	unrelated row
+1797397003	2	check	commitment-review:01a39408555703943cf9776442e76e94	commitment review due: task=urgent priority=0 - inspect current native activity and task evidence before continuing authorized work
+commitment seq=2 fingerprint=01a39408555703943cf9776442e76e94
+--- branch drain stdout ---
+1797397003	2	check	commitment-review:01a39408555703943cf9776442e76e94	commitment review due: task=urgent priority=0 - inspect current native activity and task evidence before continuing authorized work
+--- branch drain stderr (ack line) ---
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 912184.1797397002.TO1ebj
+ack_seq=2 gen=912184.1797397002.TO1ebj
+--- queue after branch ack ---
+1797397002	1	check	unrelated-key	unrelated row
+--- ack receipt file ---
+total 4
+-rw------- 1 ubuntu ubuntu 44 Dec 16 04:56 urgent
+01a39408555703943cf9776442e76e94	1797397008
+PASS branch ACK recorded receipt fingerprint=01a39408555703943cf9776442e76e94 and preserved main-owned row
