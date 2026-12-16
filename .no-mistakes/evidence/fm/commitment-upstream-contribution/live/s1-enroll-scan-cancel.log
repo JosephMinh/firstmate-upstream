@@ -1,0 +1,38 @@
+lab=/home/ubuntu/.tmp/fm-lab.Ee1wRN owner=3455133 generation=gen-enroll-3663596
+--- show-target prints the exact native row
+PASS: show-target of an enrolled task (rc=0)
+PASS: row carries the task id
+--- show-target refuses a task that does not exist
+PASS: show-target of a missing task (rc=3)
+--- owner accept-intake enrolls the task
+PASS: accept-intake as the lock owner (rc=0)
+PASS: ledger records the v2 intake binding
+PASS: ledger records the request reference
+PASS: ledger records the row digest
+PASS: acceptance tuple consumed
+--- validate-intake proves the recorded binding
+PASS: validate-intake with the recorded tuple (rc=0)
+PASS: validate-intake with a wrong digest (rc=3)
+--- scan publishes one due row and ready lists the task
+PASS: scan (rc=0)
+PASS: scan reports the actionable row
+PASS: wake queue holds the commitment review key
+PASS: ready (rc=0)
+PASS: ready lists the task
+--- a second scan with a fresh marker does not republish
+PASS: throttled scan (rc=0)
+PASS: fresh marker bounded the rescan
+--- ACK receipt is recorded for the presented fingerprint
+PASS: record-ack (rc=0)
+PASS: ACK receipt persisted
+--- cancel retires the enrollment and its receipts
+PASS: cancel as the lock owner (rc=0)
+PASS: ledger records the cancel
+PASS: marker receipt pruned
+PASS: ACK receipt cleared
+PASS: pending wake row removed
+PASS: reminder cadence forgotten
+--- a wrong binding request is refused
+PASS: cancel with a changed request reference (rc=3)
+PASS: cancel explains the binding change
+RESULT: PASS

@@ -1,0 +1,11 @@
+lab=/home/ubuntu/.tmp/fm-lab.za0SbQ owner=3455133 generation=gen-ack-4086535
+PASS: review row published with a fingerprint
+--- an unconsumed pending row is not duplicated
+PASS: pending row stayed one notice
+--- a fresh ACK receipt defers the follow-up past an older reminder
+PASS: fresh ACK held the follow-up
+--- once 300 seconds pass from the receipt, the follow-up is due
+PASS: follow-up fired 300s after the ACK receipt
+--- a receipt for a different fingerprint is not an ACK
+PASS: stale receipt did not defer the due reminder
+RESULT: PASS

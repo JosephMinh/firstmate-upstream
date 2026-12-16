@@ -1,0 +1,26 @@
+lab=/home/ubuntu/.tmp/fm-lab.nGNYit owner=3455133 generation=gen-native-3732737
+--- first scan with every native row readable
+PASS: first scan (rc=0)
+PASS: queue holds urgent
+PASS: queue holds normal
+PASS: queue holds settled
+PASS: queue holds vanished
+--- settle one task, vanish another, and add an unrelated queue row
+PASS: unrelated row queued
+--- scan reports the native read failure and keeps due rows
+PASS: scan with one vanished enrollment (rc=2)
+PASS: done task row retired
+PASS: urgent row still queued
+PASS: normal row still queued
+PASS: unrelated row survives
+PASS: done task metadata untouched
+PASS: unrelated row unchanged
+--- ready names the unknown enrollment and orders urgent first
+PASS: ready (rc=0)
+PASS: ready names the vanished task as unknown
+PASS: ready omits the done task
+PASS: urgent task listed before normal task
+PASS: unknown block follows the work list
+--- a blocked task is not presented as next work
+PASS: ready omits the blocked task
+RESULT: PASS

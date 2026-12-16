@@ -1,0 +1,23 @@
+lab=/home/ubuntu/.tmp/fm-lab.RAzyyR owner=3455133 generation=gen-supervision-3935150
+--- the commitment probe is the deciding source
+PASS: needed is true
+PASS: commitment is the deciding source
+PASS: trace shows the probe was forked
+--- in-flight work short-circuits the commitment probe
+PASS: needed is true from in-flight work
+PASS: in-flight work is counted
+PASS: commitment is not reported as the deciding source
+PASS: trace shows no commitment probe fork
+--- an x-watch shim short-circuits the commitment probe
+PASS: needed is true from x-watch
+PASS: x-watch keeps commitment out of the deciding slot
+PASS: trace shows no commitment probe fork under x-watch
+--- a registered check short-circuits the commitment probe
+PASS: needed is true from a registered check
+PASS: registered check counted
+PASS: registered check keeps commitment out of the deciding slot
+PASS: trace shows no commitment probe fork under a check
+--- once the scan proves the commitment done, the probe stops deciding
+PASS: needed is false after the done proof
+PASS: commitment is not needed after the done proof
+RESULT: PASS

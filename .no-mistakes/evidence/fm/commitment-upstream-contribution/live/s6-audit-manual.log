@@ -1,0 +1,41 @@
+lab=/home/ubuntu/.tmp/fm-lab.Pxni8P owner=3455133 generation=gen-audit-3914827
+--- audit reports and files anomalies
+PASS: audit (rc=0)
+PASS: durable weekly report written
+PASS: report has the summary line
+PASS: report names never-left-none
+PASS: report names repeated scan failures
+PASS: report names failed cap notice
+PASS: audit output names the never-left-none anomaly
+PASS: never-left-none follow-up filed
+PASS: scan-failure follow-up filed
+PASS: discord follow-up filed
+PASS: audit left the enrollment ledger untouched
+--- audit pruned lines past 30 days and kept recent ones
+PASS: old decision line pruned
+PASS: recent decision line kept
+--- a live scan failure marker is itself an anomaly
+PASS: audit with a live failure marker (rc=0)
+PASS: report names the live scan failure
+--- a clean audit is silent and writes no new report
+lab=/home/ubuntu/.tmp/fm-lab.WNTOSM owner=3455133 generation=gen-audit-clean-3914827
+PASS: clean audit (rc=0)
+PASS: clean audit printed nothing
+PASS: clean audit wrote no report
+--- filing failure makes the audit fail so the watcher can retry
+lab=/home/ubuntu/.tmp/fm-lab.9MlPrK owner=3455133 generation=gen-audit-fail-3914827
+PASS: audit fails when filing fails
+PASS: audit explains the filing failure
+PASS: audit really invoked tasks-axi
+--- a manual backlog backend makes the audit inert
+lab=/home/ubuntu/.tmp/fm-lab.PT7vnk owner=3455133 generation=gen-audit-manual-3914827
+PASS: manual audit (rc=0)
+PASS: manual audit silent
+PASS: manual scan (rc=0)
+PASS: manual scan silent
+PASS: manual ready (rc=0)
+PASS: manual ready silent
+PASS: manual needed (rc=1)
+PASS: manual show-target (rc=3)
+PASS: manual backend never invoked tasks-axi
+RESULT: PASS

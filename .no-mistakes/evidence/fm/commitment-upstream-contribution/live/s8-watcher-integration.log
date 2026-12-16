@@ -1,0 +1,19 @@
+=== watcher cycle invokes the commitment scan
+lab=/home/ubuntu/.tmp/fm-lab.808Qw1 owner=3455133 generation=gen-watch-cycle-4021259
+PASS: watcher cycle exited on its wake
+PASS: watcher surfaced the commitment review
+PASS: queue holds the commitment review row
+=== watcher cycle runs the due weekly audit
+lab=/home/ubuntu/.tmp/fm-lab.Gjpc0l owner=3455133 generation=gen-watch-audit-4021259
+PASS: watcher cycle exited on its wake
+PASS: watcher surfaced the audit
+PASS: queue holds the audit wake
+PASS: weekly audit report written
+PASS: successful audit advanced the weekly stamp
+=== a failed audit retries within an hour
+lab=/home/ubuntu/.tmp/fm-lab.MzoPjT owner=3455133 generation=gen-watch-audit-fail-4021259
+PASS: watcher cycle exited on its wake
+PASS: watcher reports the audit failure
+PASS: queue holds the failed-audit wake
+PASS: failed audit retries in about an hour (stamp age 601201 s, remaining 3599 s)
+RESULT: PASS

@@ -1,0 +1,25 @@
+lab=/home/ubuntu/.tmp/fm-lab.fSVEUa owner=3455133 generation=gen-roles-3685821
+--- a task worker is refused even though the lock ancestry would pass
+PASS: accept-intake with FM_TASK_ID (rc=3)
+PASS: refusal names the task worker
+PASS: no acceptance tuple written
+PASS: no ledger written
+--- intake and cancel enforce the same role
+PASS: intake with FM_TASK_ID (rc=3)
+PASS: intake refusal names the task worker
+PASS: cancel with FM_TASK_ID (rc=3)
+PASS: cancel refusal names the task worker
+--- a secondmate home is refused
+PASS: accept-intake in a secondmate home (rc=3)
+PASS: refusal names the secondmate home
+--- read-only commands stay available in those roles
+PASS: scan with FM_TASK_ID (rc=0)
+PASS: ready with FM_TASK_ID (rc=0)
+PASS: needed with FM_TASK_ID (no enrollment yet) (rc=1)
+PASS: scan in a secondmate home (rc=0)
+--- a stale generation is refused
+PASS: validate-owner with a stale generation (rc=3)
+PASS: sanity: the real owner still enrolls (rc=0)
+--- a foreign lock pid is refused for writes
+PASS: accept-intake under a foreign lock (rc=3)
+RESULT: PASS

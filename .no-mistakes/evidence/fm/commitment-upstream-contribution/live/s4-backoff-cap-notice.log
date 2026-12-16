@@ -1,0 +1,29 @@
+lab=/home/ubuntu/.tmp/fm-lab.S1xMiW owner=3455133 generation=gen-backoff-3819188
+--- first review fires immediately at the 300s floor
+PASS: baseline scan (rc=0)
+PASS: baseline scan fires
+PASS: cycle starts at 300s
+PASS: baseline decision is logged
+--- a second scan before the interval is quiet
+PASS: no reminder before the interval
+--- a silent firing triples the cycle
+PASS: silent firing scan (rc=0)
+PASS: cycle tripled 300 -> 900
+PASS: tripled decision records previous=300 next=900
+--- the next silent firing triples again
+PASS: cycle tripled 900 -> 2700
+--- a firing at the 24-hour cap sends one notice for the UTC day
+PASS: cap scan (rc=0)
+PASS: cap decision is logged
+PASS: one cap notice sent
+PASS: notice uses the blocker kind
+PASS: notice key is commitment and day scoped
+PASS: notice is sent outside the wake-queue lock
+PASS: cap notice day recorded
+--- a second cap firing on the same UTC day sends no second notice
+PASS: same-day cap notice suppressed
+--- a new UTC day sends a new notice with a different day key
+PASS: next-day cap notice sent
+PASS: notice key carries the UTC day
+PASS: same UTC day keeps the same notice key
+RESULT: PASS

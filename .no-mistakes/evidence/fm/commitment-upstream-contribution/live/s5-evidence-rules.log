@@ -1,0 +1,21 @@
+lab=/home/ubuntu/.tmp/fm-lab.RUMnqT owner=3455133 generation=gen-evidence-3859902
+--- baseline records native, repo, and artifact state
+PASS: baseline cycle 300
+PASS: repo HEAD recorded
+PASS: artifact paths recorded
+--- a free-text body edit is not evidence
+PASS: body edit keeps tier none
+PASS: body edit did not reset the cycle (300 -> 900)
+--- mtimes and heartbeat files are not evidence
+PASS: touch/heartbeat keeps tier none
+PASS: touch did not reset the cycle (900 -> 2700)
+--- a repo HEAD change is strong evidence and resets to 300
+PASS: HEAD change is strong evidence
+PASS: HEAD change reset the cycle to 300
+--- a declared artifact content change is strong evidence
+PASS: artifact change is strong evidence
+PASS: artifact change reset the cycle to 300
+--- a native priority change is action evidence
+PASS: priority change is action evidence
+PASS: priority change reset the cycle to 300
+RESULT: PASS
