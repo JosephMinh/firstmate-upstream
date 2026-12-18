@@ -1,0 +1,49 @@
+Commitment review port - targeted live validation (captured excerpts)
+Branch fm/commitment-upstream-contribution, target 32a4ad73 over base ed7ea46a.
+
+== Targeted behavior suites (bin/fm-test-run.sh, this worktree) ==
+tests/fm-commitment-review-fixture.test.sh
+  ok - native settlement, uncertain reads, ordered readiness, harness ownership, and owner enrollment
+  FM_TEST_END ... exit=0 duration_ms=57697 gate_skip=false
+tests/fm-commitment-reminder-backoff.test.sh
+  ok - evidence-driven commitment reminder backoff and weekly audit
+  FM_TEST_END ... exit=0 duration_ms=509980 gate_skip=false
+tests/fm-commitment-followup.test.sh
+  ok - portable ordered ledger replay and timed scan child
+  ok - follow-up and bounded resumable native review
+  FM_TEST_END ... exit=0 duration_ms=195676 gate_skip=false
+FM_TEST_SUMMARY total=3 failed=0 skipped_gate=0 duration_ms=763640
+
+tests/fm-wake-queue.test.sh: passed individually.
+tests/fm-guard-stale-banner.test.sh: passed individually (exit=0, duration_ms=182131).
+
+== Pre-existing suite flakes on this host (reproduced on the base commit too) ==
+tests/fm-turnend-guard.test.sh: "the guard returned an unsafe status 143 while the
+  auto-arm's claim was open (alarm-signal, stop 6)". The same single case fails when
+  run from an archive of base ed7ea46a.
+tests/fm-claude-stop-autoarm.test.sh: "the superseded orphan still delivered a banner"
+  in the resumed-session case. The full suite fails the same way on base ed7ea46a;
+  the single case passes in isolation at the target (9.8s).
+Neither failure is attributable to this change: both suites are unchanged in the
+failing cases, and both reproduce without the change.
+
+== Manual live integration: Stop hook with a real enrollment (no stub) ==
+Lab primary with the real bin/ scripts, one fm-commitment-intake:v2 marker:
+  $ printf '{"stop_hook_active":false}' | CLAUDECODE=1 FM_HOME=$lab bash $lab/bin/fm-turnend-guard.sh
+  status=2
+  ●  TURN WOULD END BLIND - SUPERVISION IS OFF
+  ●  an active commitment needs review, but no live watcher holds this home lock (last beat: never).
+With the ledger removed:
+  status=0 (no output)
+
+== Manual live integration: needed probe cost at 200 enrollments + 200 meta files ==
+parent commit 6776f01d: 1.09 s
+head 32a4ad73:         0.16 s
+(both rc=0; TASKS_AXI_BACKEND=markdown, isolated FM_HOME/FM_STATE_OVERRIDE)
+
+== Manual live integration: drain next-work projection is bounded on a wedged backend ==
+10 enrollments, fake tasks-axi sleeping 30s on show, one commitment-review wake queued:
+  fm-wake-drain.sh rc=0 elapsed=28s
+  stderr: COMMITMENT NEXT WORK UNAVAILABLE: inspect the native backlog before acting on commitment review rows.
+  ready alone under the same fixture: rc=125 elapsed=20s (fm_run_timed 20 bound)
+Without the bound the projection would have waited for 10 x 30s of native reads.
