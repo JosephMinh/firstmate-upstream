@@ -1,0 +1,29 @@
+=== Scenario: the watcher detects a due commitment and the wake is delivered exactly once
+$ bin/fm-watch.sh   # runs until the actionable wake ends its cycle
+check: commitment-review
+watcher exit=0 queued rows=1
+1797691387	1	check	commitment-review:da72b4915230250d8645820ac660a13e	commitment review due: task=task-watch priority=- - inspect current native activity and task evidence before continuing authorized work
+$ bin/fm-commitment-review.sh scan   # a second detection must not duplicate the row
+queued rows after second scan=1
+$ bin/fm-wake-drain.sh
+1797691387	1	check	commitment-review:da72b4915230250d8645820ac660a13e	commitment review due: task=task-watch priority=- - inspect current native activity and task evidence before continuing authorized work
+COMMITMENT NEXT WORK (current native task evidence; choose from this order, not wake FIFO; inspect current activity before action):
+task=task-watch priority=- created=2026-12-19 deadline=none
+Owner: Numa
+Finish line: Deliver with evidence
+Next action: Continue authorized work
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1021802.1797691387.sHd2F2
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  an active commitment needs review, but no live watcher process holds this home lock (last beat: 6s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /home/ubuntu/firstmate-dev/data/commitment-upstream-contribution/no-mistakes-isolated/worktrees/cbd2ad732081/01MA6TX2B2KNED33WQH0GAMND8/.pi/extensions/fm-primary-turnend-guard.ts -e /home/ubuntu/firstmate-dev/data/commitment-upstream-contribution/no-mistakes-isolated/worktrees/cbd2ad732081/01MA6TX2B2KNED33WQH0GAMND8/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+commitment rows presented: 1
+$ bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1021802.1797691387.sHd2F2
+$ bin/fm-commitment-review.sh scan   # the ACK receipt anchors the 300s follow-up
+queued rows after post-ACK scan=0
+$ bin/fm-wake-drain.sh   # nothing left to deliver
+WARNING: watcher still down (same stale episode; last beat: 14s ago, grace 300s) - full banner already printed this episode.
+commitment rows on second drain: 0

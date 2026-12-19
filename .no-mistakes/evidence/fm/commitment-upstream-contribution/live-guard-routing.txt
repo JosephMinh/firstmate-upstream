@@ -1,0 +1,37 @@
+=== Scenario: supervision and turn-end guards route the reminder, then suppress it once settled
+$ bin/fm-commitment-review.sh scan   # the due review becomes a durable wake
+actionable: commitment review due: task=task-guard priority=- - inspect current native activity and task evidence before continuing authorized work
+$ bin/fm-guard.sh   # pull warning while the commitment is active
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  an active commitment needs review, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  After draining queued wakes, repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /home/ubuntu/.tmp/fm-live.S9oHRe/primary/.pi/extensions/fm-primary-turnend-guard.ts -e /home/ubuntu/.tmp/fm-live.S9oHRe/primary/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WARNING: queued wakes pending - drain them with bin/fm-wake-drain.sh before anything else.
+$ printf Stop payload | bin/fm-turnend-guard.sh   # push guard blocks the turn
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  TURN WOULD END BLIND - SUPERVISION IS OFF
+●  an active commitment needs review, but no live watcher holds this home lock (last beat: never).
+●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /home/ubuntu/.tmp/fm-live.S9oHRe/primary/.pi/extensions/fm-primary-turnend-guard.ts -e /home/ubuntu/.tmp/fm-live.S9oHRe/primary/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+turn-end exit=2
+$ bin/fm-wake-drain.sh
+1797691577	1	check	commitment-review:7707b807c512170d1284ab060bc309cf	commitment review due: task=task-guard priority=- - inspect current native activity and task evidence before continuing authorized work
+COMMITMENT NEXT WORK (current native task evidence; choose from this order, not wake FIFO; inspect current activity before action):
+task=task-guard priority=- created=2026-12-19 deadline=none
+Owner: Numa
+Finish line: Deliver with evidence
+Next action: Continue authorized work
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1134052.1797691577.Mb4zmI
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+$ bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1134052.1797691577.Mb4zmI
+$ tasks-axi done task-guard --file data/backlog.md
+$ bin/fm-commitment-review.sh scan
+$ bin/fm-commitment-review.sh needed
+needed exit=1
+$ bin/fm-guard.sh   # pull warning is suppressed
+fm-guard exit=0
+$ printf Stop payload | bin/fm-turnend-guard.sh   # turn-end is allowed
+turn-end exit=0

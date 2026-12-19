@@ -1,0 +1,16 @@
+=== Scenario: the weekly audit surfaces a real failing-scan episode
+$ bin/fm-commitment-review.sh scan   # healthy baseline
+$ printf malformed ledger line >> data/commitments.md
+$ bin/fm-commitment-review.sh scan   # now failing
+scan exit=2
+$ bin/fm-commitment-review.sh report-failure 2
+check: commitment-review unavailable (status 2)
+$ bin/fm-commitment-review.sh audit
+anomaly type=scan_failing status=2 since=2026-12-19T14:47:20Z; filed: commitment-audit-20261219-scan-failing
+audit exit=0
+--- filed anomaly in the native backlog
+  task-audit,queued,task,"-",live commitment task-audit
+  commitment-audit-20261219-scan-failing,queued,followup,"-","Commitment audit: commitment scan is failing now"
+help[2]:
+  - Run `tasks-axi show <id> --file=/home/ubuntu/.tmp/fm-live.Iyo6tn/data/backlog.md` for full notes on a task
+  - Run `tasks-axi ready --file=/home/ubuntu/.tmp/fm-live.Iyo6tn/data/backlog.md` to see unblocked queued work

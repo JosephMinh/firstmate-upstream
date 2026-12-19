@@ -1,0 +1,3 @@
+branch receipt: 0123456789abcdef0123456789abcdef	1797686166
+main receipt: fedcba9876543210fedcba9876543210	1797686172
+PASS: branch and main acknowledgements each record the commitment review receipt

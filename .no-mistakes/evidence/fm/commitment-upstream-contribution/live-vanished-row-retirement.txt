@@ -1,0 +1,10 @@
+=== Scenario: an enrollment whose native row is gone retires instead of wedging the home
+$ tasks-axi rm task-gone --file data/backlog.md   # the row is archived away
+$ bin/fm-commitment-review.sh scan
+scan exit=0
+$ bin/fm-commitment-review.sh ready
+ready exit=0
+$ bin/fm-commitment-review.sh needed
+needed exit=1
+$ bin/fm-guard.sh
+fm-guard exit=0

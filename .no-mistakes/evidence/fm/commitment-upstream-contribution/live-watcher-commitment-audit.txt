@@ -1,0 +1,18 @@
+=== phase 1: a stalled commitment is surfaced by the weekly audit
+--- watcher output
+check: commitment-audit: anomaly task=stalled type=never_left_none decisions=2 none=2; filed: commitment-audit-20261219-none-stalled
+--- wake queue
+1797686809	2	check	commitment-audit	check: commitment-audit: anomaly task=stalled type=never_left_none decisions=2 none=2; filed: commitment-audit-20261219-none-stalled
+--- audit summary
+commitment audit week=2026-12-12T13:26:47Z..2026-12-19T13:26:47Z decisions=3 commitments=1 reminders=1 tiers=strong:0,action:0,none:3 cap_hits=0 scan_failures=0 discord_failures=0 log=/home/ubuntu/.tmp/fm-commit-watch-audit.V16l3V/audit-anomaly/state/.commitment-reminder/decisions.log
+reminders task=stalled fired=1
+anomaly task=stalled type=never_left_none decisions=2 none=2; filed: commitment-audit-20261219-none-stalled
+phase 1 PASS
+=== phase 2: an unsafe audit dir reports the real status and retries within an hour
+--- watcher output
+check: commitment audit unavailable (status 1); retrying within an hour
+--- wake queue
+1797686812	1	check	commitment-audit-failed	check: commitment audit unavailable (status 1); retrying within an hour
+stamp age=601201s schedules the retry within an hour
+phase 2 PASS
+PASS: watcher audit scheduling, anomaly wake, success stamp, and real failure status

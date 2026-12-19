@@ -1,0 +1,39 @@
+# Targeted validation: commitment review/reminder port (target c77e0dca)
+
+Environment: Linux, bash. BASH_ENV was unset for every run: this evaluation
+shell injects a node-path.sh BASH_ENV that shadows fixture PATH shims in
+nested bash -c children, which made the first fixture run report a false
+native-read failure. With a clean BASH_ENV all commitment suites pass.
+
+## Dedicated commitment suites
+```
+$ env -u BASH_ENV bash tests/fm-commitment-review-fixture.test.sh   # EXIT 0, 17s
+clarification required: current head acceptance unavailable
+ok - native settlement, uncertain reads, ordered readiness, harness ownership, and owner enrollment
+
+$ env -u BASH_ENV bash tests/fm-commitment-reminder-backoff.test.sh   # EXIT 0, 8m27s
+ok - evidence-driven commitment reminder backoff and weekly audit
+
+$ env -u BASH_ENV bash tests/fm-commitment-followup.test.sh   # EXIT 0, 3m27s
+ok - portable ordered ledger replay and timed scan child
+ok - follow-up and bounded resumable native review
+```
+
+## Existing suites touched by the change
+```
+$ env -u BASH_ENV bash tests/fm-turnend-guard.test.sh   # EXIT 0, 388s
+ok - fm-turnend-guard: the poll-derived grace is bounded, not unlimited
+ok - fm-turnend-guard: with away mode off, the poll-derived grace never applies
+
+$ env -u BASH_ENV bash tests/fm-guard-stale-banner.test.sh   # EXIT 0, 160s
+ok - fm-guard stale banner: healthy read-only does not clear marker
+ok - fm-guard stale banner: read-only never mutates stale-banner state files
+```
+
+Within fm-claude-stop-autoarm, the new commitment scenario passed:
+  ok - auto-arm: an active commitment need arms the cycle even with no tasks in flight
+That suite (and fm-wake-queue) also has pre-existing failures in this sandbox
+(lock acquisition with a live holder; a signal/timing banner check). The same
+suites fail on the base commit ed7ea46 extracted to /tmp, so they are not
+caused by this change. The commitment-receipt behavior the wake-queue addition
+covers was driven live instead; see live-wake-ack-receipt.txt.

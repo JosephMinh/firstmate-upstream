@@ -1,0 +1,9 @@
+--- real needed predicate
+needed exit=0 (supervision required)
+--- in-flight work short-circuits the commitment probe
+in_flight=1 needed=true commitment_needed=false
+--- two predicate calls in one process (real child, wall clock)
+first_rc=0 first_ns=181285386 second_rc=0 second_ns=6605023 (memoized)
+--- after the enrollment is retired
+needed exit=1 (no supervision required)
+PASS: commitment-only need is detected, short-circuited, memoized, and cleared by retirement

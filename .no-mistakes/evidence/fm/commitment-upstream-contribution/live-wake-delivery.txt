@@ -1,0 +1,31 @@
+=== Scenario: a due commitment produces an actionable review wake
+$ bin/fm-commitment-review.sh scan
+actionable: commitment review due: task=task-wake priority=- - inspect current native activity and task evidence before continuing authorized work
+--- durable wake queue
+1797691371	1	check	commitment-review:bbd23f2059953791927531ca119b818c	commitment review due: task=task-wake priority=- - inspect current native activity and task evidence before continuing authorized work
+$ bin/fm-commitment-review.sh ready
+COMMITMENT NEXT WORK (current native task evidence; choose from this order, not wake FIFO; inspect current activity before action):
+task=task-wake priority=- created=2026-12-19 deadline=none
+Owner: Numa
+Finish line: Deliver with evidence
+Next action: Continue authorized work
+$ bin/fm-wake-drain.sh
+1797691371	1	check	commitment-review:bbd23f2059953791927531ca119b818c	commitment review due: task=task-wake priority=- - inspect current native activity and task evidence before continuing authorized work
+COMMITMENT NEXT WORK (current native task evidence; choose from this order, not wake FIFO; inspect current activity before action):
+task=task-wake priority=- created=2026-12-19 deadline=none
+Owner: Numa
+Finish line: Deliver with evidence
+Next action: Continue authorized work
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1009729.1797691371.Tw6s6N
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  an active commitment needs review, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /home/ubuntu/firstmate-dev/data/commitment-upstream-contribution/no-mistakes-isolated/worktrees/cbd2ad732081/01MA6TX2B2KNED33WQH0GAMND8/.pi/extensions/fm-primary-turnend-guard.ts -e /home/ubuntu/firstmate-dev/data/commitment-upstream-contribution/no-mistakes-isolated/worktrees/cbd2ad732081/01MA6TX2B2KNED33WQH0GAMND8/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--- acknowledge the presented wake
+$ bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1009729.1797691371.Tw6s6N
+queue bytes after ACK: 0
+--- owner-only receipt written before the row was consumed
+bbd23f2059953791927531ca119b818c	1797691382

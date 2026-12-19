@@ -1,0 +1,10 @@
+--- watcher output
+check: commitment-review
+--- wake queue
+1797686188	1	check	commitment-review:9bc9dc01059ae43839dc716bc2a404d2	commitment review due: task=live-task priority=1 - inspect current native activity and task evidence before continuing authorized work
+--- marker
+snapshot_hash=fdda2781c9494a40ca6c0e3f686193ce0cc5830ef304114d9651590bad5651dc
+active=1
+native_failure=0
+notified=live-task:9bc9dc01059ae43839dc716bc2a404d2:1797686188
+PASS: watcher reviewed the enrolled commitment once and deduplicated the second cycle

@@ -1,0 +1,16 @@
+# Targeted suites re-run against target 27d88bc5 (BASH_ENV no longer shadowed)
+
+Environment: Linux, bash. tests/lib.sh now unsets BASH_ENV, so these ran with
+plain `bash tests/<suite>` even though this evaluation shell injects a
+node-path.sh BASH_ENV into child processes.
+
+$ bash tests/fm-commitment-review-fixture.test.sh   # EXIT 0, 1m40s
+clarification required: current head acceptance unavailable
+ok - native settlement, uncertain reads, ordered readiness, harness ownership, and owner enrollment
+
+$ bash tests/fm-commitment-reminder-backoff.test.sh   # EXIT 0, 8m22s
+ok - evidence-driven commitment reminder backoff and weekly audit
+
+$ bash tests/fm-commitment-followup.test.sh   # EXIT 0, 3m46s
+ok - portable ordered ledger replay and timed scan child
+ok - follow-up and bounded resumable native review
